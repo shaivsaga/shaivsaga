@@ -30,7 +30,7 @@ A public repository of machine-checked Lean 4 / Mathlib proofs staged for upstre
 
 ```text
 upstream  google-deepmind/formal-conjectures
-          PR #10111 (OEIS A363102) merged · PR #9930 (Erdős #886) open
+          PR #10111 (OEIS A363102) merged · PR #9930 (Erdős #886) merged
 public    verified Lean 4 / Mathlib proof bundles & toolchain migrations
 engine    Conjection (private) · Rust · Lean 4 · Tantivy BM25
 runtime   Bubblewrap (bwrap) sandboxes · multi-agent orchestration
