@@ -6,91 +6,87 @@
 
 <p align="center">
   Markus Johan S. Pattung<br>
-  <sub>Philippines &nbsp;·&nbsp; formal verification, systems, AI coding agents</sub>
+  <sub>Student developer in the Philippines &nbsp;·&nbsp; Rust, Python, TypeScript, Lean 4</sub><br>
+  <sub>Looking for a remote software internship, full time from May 2027</sub>
 </p>
 
 <p align="center">
-  <a href="[https://github.com/shaivsaga/conjection](https://github.com/shaivsaga/conjection)">conjection</a> &nbsp;·&nbsp;
-  <a href="[https://github.com/shaivsaga/formal-math-shelf](https://github.com/shaivsaga/formal-math-shelf)">formal-math-shelf</a> &nbsp;·&nbsp;
-  <a href="[https://github.com/shaivsaga/formal-conjectures-proofs](https://github.com/shaivsaga/formal-conjectures-proofs)">formal-conjectures-proofs</a> &nbsp;·&nbsp;
-  <a href="[https://dsct.dev](https://dsct.dev)">TaskTracker</a> &nbsp;·&nbsp;
-  <a href="[https://observely.vercel.app/](https://observely.vercel.app/)">Observely</a> &nbsp;·&nbsp;
-  <a href="[https://x.com/shaivsaga](https://x.com/shaivsaga)">X</a>
+  <a href="https://github.com/shaivsaga/conjection">Conjection</a> &nbsp;·&nbsp;
+  <a href="https://github.com/shaivsaga/TaskTracker">TaskTracker</a> &nbsp;·&nbsp;
+  <a href="https://observely.vercel.app/">Observely</a> &nbsp;·&nbsp;
+  <a href="https://github.com/shaivsaga/formal-math-shelf">Formal Math Shelf</a> &nbsp;·&nbsp;
+  <a href="https://www.linkedin.com/in/markus-pattung/">LinkedIn</a> &nbsp;·&nbsp;
+  <a href="https://x.com/shaivsaga">X</a>
 </p>
 
 ## `~/about`
 
-I’m Markus. I build software that people actually use and agent pipelines that have to prove their own work, then go looking for how the layer underneath behaves.
+I’m Markus. I build software people actually use, and AI agent pipelines that have to prove their own work.
 
-I learn fastest by shipping something, putting a real checker in front of it—the Lean 4 kernel, TLA+/TLC, or an out-of-distribution eval split—and fixing what breaks. Lately that has been open-core Lean 4 verification and Linux sandboxing in Rust, a formally checked class task app, and an offline scam-SMS detector.
+I learn fastest by shipping something, putting a real test in front of it and fixing what breaks. So far that’s a deadline app my class uses, a scam-text detector that runs offline, and a sandbox that checks math proofs written by AI.
 
 ## `~/projects`
 
-### `01` Conjection, formal-math-shelf & formal-conjectures-proofs
+### `01` Conjection
 
-An open-core Rust + Lean 4 verification and sandboxing stack (`conjection`, with orchestration kept private), paired with a Zenodo-archived shelf of standalone formalized bounds (`formal-math-shelf`) and machine-checked proofs staged for upstream formalization efforts (`formal-conjectures-proofs`). Nothing ships unless the Lean kernel and independent replay accept it.
+AI can write a convincing math proof that’s wrong. Conjection runs the proof in a locked-down Linux sandbox, then checks that it really proves what was asked. The sandbox and checking tools are open source. The part that runs the AI agents is private.
 
 ```text
-upstream  google-deepmind/formal-conjectures
-          5 merged PRs (#10520, #10519, #10518, #10111, #9930) · 1 open (#10816)
-registry  PALOMAR-2026-12-19-000147 (6 Tier-S formalizations, triple-kernel verified)
-shelf     formal-math-shelf v0.5.0 · DenseHalfK4Free (< 0.0671, 9,869 lines, Zenodo DOI)
-          Erdős #256 · WOWII 103/181/327 · MonomialCayleyGraphs · FactorialSeparation
-sandbox   shaivsaga/conjection (open-core) · zero-dep Rust (unsafe_code = "forbid")
-          bwrap --unshare-net · cgroup v2 · 46.3–49.6% cold RSS drop · 91–131 ms OOM kill
-verify    Lean 4 kernel · leanchecker · anti-gaming pp.all parity · standard axioms only
-eval      token_eval ablation: -38.91% scoped repairs · +19.48% live (kill-switch active)
+sandbox   Rust, standard library only · no network · memory and time limits (bwrap, cgroup v2)
+checks    Lean 4 kernel · independent replay · same statement · standard axioms only
+upstream  7 merged pull requests linking checked proofs in google-deepmind/formal-conjectures
 ```
 
-[conjection](https://github.com/shaivsaga/conjection) · [formal-math-shelf](https://github.com/shaivsaga/formal-math-shelf) · [Zenodo DOI](https://doi.org/10.5281/zenodo.25446410) · [proofs repo](https://github.com/shaivsaga/formal-conjectures-proofs) · [merged PR #10111](https://github.com/google-deepmind/formal-conjectures/pull/10111) · [merged PR #9930](https://github.com/google-deepmind/formal-conjectures/pull/9930) · [open PR #10816](https://github.com/google-deepmind/formal-conjectures/pull/10816)
+[source](https://github.com/shaivsaga/conjection) · [merged pull requests](https://github.com/google-deepmind/formal-conjectures/pulls?q=is%3Apr+author%3Ashaivsaga+is%3Amerged) · [proofs](https://github.com/shaivsaga/formal-conjectures-proofs)
 
 ### `02` TaskTracker
 
-Deadlines, quizzes, exams, and announcements for a real class, in one place. An administrator publishes tasks; each student’s own progress stays local to their device. Built to stay simple on the surface and strict underneath.
+My class’s deadlines were scattered across group chats. Now I publish a task once and everyone sees what’s due. There are no student accounts, and each person’s progress stays in their own browser.
 
 ```text
-stack     PHP · JavaScript · nginx · Azure App Service
-data      zero-DB JSON storage · per-device task status
-verify    TLA+/TLC state-invariant model checking
-tests     617 CI tests (226 Node.js · 240 PHP · 151 Playwright E2E)
-security  15/15 compliance checks · access controls · HTTP headers
-views     calendar · board · list · done · past
+stack     JavaScript · PHP · nginx · Azure App Service · no database
+safety    an old draft can’t overwrite a newer one, checked with a TLA+ model
+tests     226 Node.js tests · 240 PHP assertions · 151 browser checks
 ```
 
-[source](https://github.com/shaivsaga/TaskTracker) · [live: dsct.dev](https://dsct.dev)
+[source and screenshots](https://github.com/shaivsaga/TaskTracker)
 
 ### `03` Observely
 
-A privacy-first scam-SMS detector that scores messages locally on-device, shows which words and rules triggered the warning, and sends the text nowhere.
+A scam-text detector that shows which words and rules set off the warning, and never sends the message anywhere. I was the only engineer on a team of three. It won an Excellence Award at the Veritas AI hackathon.
 
 ```text
-model     TF-IDF + logistic regression · 8 deterministic rules
-android   Kotlin · zero INTERNET permission
-web       React · TypeScript · Vite
-eval      cross-dataset precision / recall · false-positive analysis
+model     TF-IDF + logistic regression · 8 warning-sign rules
+apps      Android (Kotlin, no internet permission) · web (React, TypeScript)
+result    caught 69% of scams in 655 messages it had never seen, with 7 false alarms
 ```
 
-The part I learned the most from was evaluation, not the model. Versions that looked strong on familiar data slipped on shifted datasets, which sent me into thresholds, features, and false alarms.
+On familiar data the filter caught 87%. That drop taught me more than the model did, so the lower number is the one I report.
 
 [source](https://github.com/shaivsaga/observely-submission) · [live demo](https://observely.vercel.app/) · [write-up](https://github.com/shaivsaga/observely-submission/blob/main/SUBMISSION.md)
+
+### `04` Formal Math Shelf
+
+Math results written in Lean 4, where the computer checks every step. Each one says what it proves, what it doesn’t and how to check it again. None of it has been peer reviewed yet.
+
+[source](https://github.com/shaivsaga/formal-math-shelf) · [archive on Zenodo](https://doi.org/10.5281/zenodo.25416057)
 
 ## `~/stack`
 
 ```text
-languages  Rust · C++ · Lean 4 · Python · TypeScript · JavaScript · PHP · Kotlin
-verify     Lean 4 · Mathlib · leanchecker · TLA+ / TLC · Playwright
-systems    Linux · Bubblewrap (bwrap) · cgroup v2 · Tantivy · nginx · Git · Azure · Vercel
+languages  Rust · Python · TypeScript · JavaScript · C++ · PHP · Kotlin · Lean 4
+web        React · Vite · Node.js · nginx · Azure · Vercel
+systems    Linux · Bubblewrap · cgroup v2 · Git · GitHub Actions
+testing    Node.js test runner · headless Chromium · TLA+
 ml         scikit-learn · TF-IDF · logistic regression
-agents     multi-model orchestration · sandboxing · deterministic verification harnesses
 ```
 
 ## `~/now`
 
 ```text
-proving    open-core Lean 4 verification, hybrid C++20/Lean bounds & upstream formalizations
-agents     sandboxed coding loops with cgroup v2 limits, token ablations & approval gates
-linux      tuning a custom Linux workstation (systemd slices, zram, power/thermal limits)
-off-clock  NBA hoops & Houston Rockets basketball
+competing  SAIR Lean Kernel Challenge, Stage 2
+building   sandboxed AI coding agents that can’t grade their own work
+off-clock  tuning my Linux workstation, NBA hoops, Houston Rockets
 ```
 
 ```text
