@@ -1,95 +1,56 @@
 <p align="center">
-  <img src="shaivsaga.gif" width="320" alt="Animated monochrome ASCII portrait of shaivsaga">
+  <img src="shaivsaga.gif" width="240" alt="Animated monochrome ASCII portrait of shaivsaga" />
 </p>
 
-<h1 align="center"><code>shaivsaga█</code></h1>
+<h1 align="center">Markus Pattung</h1>
 
 <p align="center">
-  Markus Johan S. Pattung<br>
-  <sub>Student developer in the Philippines &nbsp;·&nbsp; Rust, Python, TypeScript, Lean 4</sub><br>
-  <sub>Looking for a remote software internship, full time from May 2027</sub>
+  I build Conjection, a harness that lets AI agents do math without grading their own work.<br />
+  <code>shaivsaga</code> · <a href="https://www.linkedin.com/in/markus-pattung/">LinkedIn</a> · <a href="https://x.com/shaivsaga">X</a>
 </p>
 
-<p align="center">
-  <a href="https://github.com/shaivsaga/conjection">Conjection</a> &nbsp;·&nbsp;
-  <a href="https://github.com/shaivsaga/TaskTracker">TaskTracker</a> &nbsp;·&nbsp;
-  <a href="https://observely.vercel.app/">Observely</a> &nbsp;·&nbsp;
-  <a href="https://github.com/shaivsaga/formal-math-shelf">Formal Math Shelf</a> &nbsp;·&nbsp;
-  <a href="https://www.linkedin.com/in/markus-pattung/">LinkedIn</a> &nbsp;·&nbsp;
-  <a href="https://x.com/shaivsaga">X</a>
-</p>
+---
 
-## `~/about`
+## Conjection
 
-I’m Markus. I build software people actually use, and AI agent pipelines that have to prove their own work.
+[Conjection](https://github.com/shaivsaga/conjection) is a harness for AI math research. Coding agents such as Claude Code and Codex call it from the command line. It runs their Lean 4 proofs inside a Linux sandbox and shows what was actually checked ([releases](https://github.com/shaivsaga/conjection/releases)).
 
-I learn fastest by shipping something, putting a real test in front of it and fixing what breaks. So far that’s a deadline app my class uses, a scam-text detector that runs offline, and a sandbox that checks math proofs written by AI.
+The sandbox is written in standard-library Rust (`unsafe_code = "forbid"`) with Bubblewrap and cgroup v2 to block network access and cap memory and time. The checker compares the proved statement with the target in a fresh Lean process and lists every axiom it uses. Since v0.4.1 its results are diagnostic only, and Lean's own `comparator` makes the final call on a proof.
 
-## `~/projects`
+**Where it's going**
 
-### `01` Conjection
+1. **v1.0, in progress:** a trust stamp, so a pass means the exact statement was proved and the agent couldn't fake it.
+2. **Benchmark:** Claude, Codex and Antigravity on the same problems, with and without Conjection.
+3. **Research toolkit:** one simple install with the tools an agent needs for longer proofs.
+4. **Discovery engine:** solver searches that look for new results and hand back proofs Lean can check.
 
-AI can write a convincing math proof that’s wrong. Conjection runs the proof in a locked-down Linux sandbox, then checks that it really proves what was asked. The sandbox and checking tools are open source. The part that runs the AI agents is private.
+## Formal Proofs
 
-```text
-sandbox   Rust, standard library only · no network · memory and time limits (bwrap, cgroup v2)
-checks    Lean 4 kernel · independent replay · same statement · standard axioms only
-upstream  7 merged pull requests linking checked proofs in google-deepmind/formal-conjectures
-```
+| Project | What's in it |
+| --- | --- |
+| [**DenseHalfK4Free**](https://github.com/shaivsaga/formal-conjectures-proofs/tree/main/standalone/dense-half-k4-free) | AI-assisted Lean 4 proof of the 425/6498 dense-half bound for <i>K</i><sub>4</sub>-free graphs, conjectured by [Buczek, Grzesik and Kuc](https://arxiv.org/abs/2611.07082). Rebuilt from scratch and re-checked by an independent kernel ([paper](https://github.com/shaivsaga/formal-conjectures-proofs/blob/main/standalone/dense-half-k4-free/paper/The_Dense_Half_in_K4-Free_Graphs.pdf), not peer-reviewed). |
+| [**formal-conjectures**](https://github.com/google-deepmind/formal-conjectures/pulls?q=is%3Apr+author%3Ashaivsaga+is%3Amerged) | 10 merged PRs in `google-deepmind/formal-conjectures` that link checked Lean 4 proofs, including [OEIS A363102](https://github.com/google-deepmind/formal-conjectures/pull/10111) and [Erdős #886](https://github.com/google-deepmind/formal-conjectures/pull/9930), plus [6 Palomar registry entries](https://palomar-registry.org/?q=Pattung). The proofs are in [formal-conjectures-proofs](https://github.com/shaivsaga/formal-conjectures-proofs). |
+| [**formal-math-shelf**](https://github.com/shaivsaga/formal-math-shelf) | Standalone Lean 4 results ([Zenodo](https://doi.org/10.5281/zenodo.25416057)) stating what each proves, what it does not prove, and how to re-check it (not peer-reviewed). |
 
-[source](https://github.com/shaivsaga/conjection) · [merged pull requests](https://github.com/google-deepmind/formal-conjectures/pulls?q=is%3Apr+author%3Ashaivsaga+is%3Amerged) · [proofs](https://github.com/shaivsaga/formal-conjectures-proofs)
+<details>
+<summary>Other apps (TaskTracker, Observely)</summary>
 
-### `02` TaskTracker
+- [**TaskTracker**](https://github.com/shaivsaga/TaskTracker) ([live](https://dsct.dev)): shared deadline app for 20 classmates across 10 subjects, with no student accounts and QR transfer between devices. It runs on PHP, JavaScript, nginx, and Azure App Service without a database, and I checked it with a TLA+ model and 617 automated checks (226 Node.js, 240 PHP, 151 browser).
+- [**Observely**](https://github.com/shaivsaga/observely-submission) ([live demo](https://observely.vercel.app/), [write-up](https://github.com/shaivsaga/observely-submission/blob/main/SUBMISSION.md)): offline scam-text detector I built as the sole engineer on a team of three. It pairs a Kotlin Android app (no internet permission) with a React/TypeScript web app using TF-IDF, logistic regression, and 8 rules. In testing, the model without the rules caught 87% of scams on familiar data and 69% on 655 new messages, with 7 false alarms, so I report 69%.
 
-My class’s deadlines were scattered across group chats. Now I publish a task once and everyone sees what’s due. There are no student accounts, and each person’s progress stays in their own browser.
+</details>
 
-```text
-stack     JavaScript · PHP · nginx · Azure App Service · no database
-safety    an old draft can’t overwrite a newer one, checked with a TLA+ model
-tests     226 Node.js tests · 240 PHP assertions · 151 browser checks
-```
+<details>
+<summary>Technical stack</summary>
 
-[source and screenshots](https://github.com/shaivsaga/TaskTracker)
+- **Languages:** Rust, Lean 4, Python, TypeScript, JavaScript, C++, PHP, Kotlin
+- **Web:** React, Vite, Node.js, nginx, Azure, Vercel
+- **Systems:** Linux, Bubblewrap, cgroup v2, Git, GitHub Actions
+- **Verification &amp; testing:** Lean 4, Mathlib, leanchecker, TLA+/TLC, Node.js test runner, Playwright
+- **ML:** scikit-learn, TF-IDF, logistic regression
 
-### `03` Observely
+</details>
 
-A scam-text detector that shows which words and rules set off the warning, and never sends the message anywhere. I was the only engineer on a team of three. It won an Excellence Award at the Veritas AI hackathon.
+## Now
 
-```text
-model     TF-IDF + logistic regression · 8 warning-sign rules
-apps      Android (Kotlin, no internet permission) · web (React, TypeScript)
-result    caught 69% of scams in 655 messages it had never seen, with 7 false alarms
-```
-
-On familiar data the filter caught 87%. That drop taught me more than the model did, so the lower number is the one I report.
-
-[source](https://github.com/shaivsaga/observely-submission) · [live demo](https://observely.vercel.app/) · [write-up](https://github.com/shaivsaga/observely-submission/blob/main/SUBMISSION.md)
-
-### `04` Formal Math Shelf
-
-Math results written in Lean 4, where the computer checks every step. Each one says what it proves, what it doesn’t and how to check it again. None of it has been peer reviewed yet.
-
-[source](https://github.com/shaivsaga/formal-math-shelf) · [archive on Zenodo](https://doi.org/10.5281/zenodo.25416057)
-
-## `~/stack`
-
-```text
-languages  Rust · Python · TypeScript · JavaScript · C++ · PHP · Kotlin · Lean 4
-web        React · Vite · Node.js · nginx · Azure · Vercel
-systems    Linux · Bubblewrap · cgroup v2 · Git · GitHub Actions
-testing    Node.js test runner · headless Chromium · TLA+
-ml         scikit-learn · TF-IDF · logistic regression
-```
-
-## `~/now`
-
-```text
-competing  SAIR Lean Kernel Challenge, Stage 2
-building   sandboxed AI coding agents that can’t grade their own work
-off-clock  tuning my Linux workstation, NBA hoops, Houston Rockets
-```
-
-```text
- README.md  ·  utf-8  ·  Philippines
-shaivsaga@github:~$ █
-```
+I am working on Conjection v1.0 and its trust stamp, which keeps coding agents away from the checker that grades them. Outside code, I configure my Linux workstation and watch NBA games (Houston Rockets). Feel free to reach out on [X](https://x.com/shaivsaga) or [LinkedIn](https://www.linkedin.com/in/markus-pattung/) if you want to chat or poke holes in my code.
