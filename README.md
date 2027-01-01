@@ -5,11 +5,9 @@
 <h1 align="center">Markus Pattung</h1>
 
 <p align="center">
-  I build Conjection, a harness that lets AI agents do math without grading their own work.<br />
+  I work on Conjection, a harness that lets AI agents do math without grading their own work.<br />
   <code>shaivsaga</code> · <a href="https://www.linkedin.com/in/markus-pattung/">LinkedIn</a> · <a href="https://x.com/shaivsaga">X</a>
 </p>
-
----
 
 ## Conjection
 
@@ -24,7 +22,7 @@ The sandbox is written in standard-library Rust (`unsafe_code = "forbid"`) with 
 3. **Research toolkit:** one simple install with the tools an agent needs for longer proofs.
 4. **Discovery engine:** solver searches that look for new results and hand back proofs Lean can check.
 
-## Formal Proofs
+## Formal proofs
 
 | Project | What's in it |
 | --- | --- |
@@ -46,11 +44,15 @@ The sandbox is written in standard-library Rust (`unsafe_code = "forbid"`) with 
 - **Languages:** Rust, Lean 4, Python, TypeScript, JavaScript, C++, PHP, Kotlin
 - **Web:** React, Vite, Node.js, nginx, Azure, Vercel
 - **Systems:** Linux, Bubblewrap, cgroup v2, Git, GitHub Actions
-- **Verification &amp; testing:** Lean 4, Mathlib, leanchecker, TLA+/TLC, Node.js test runner, Playwright
+- **Verification and testing:** Lean 4, Mathlib, leanchecker, TLA+/TLC, Node.js test runner, Playwright
 - **ML:** scikit-learn, TF-IDF, logistic regression
 
 </details>
 
-## Now
+## off the court
 
-I am working on Conjection v1.0 and its trust stamp, which keeps coding agents away from the checker that grades them. Outside code, I configure my Linux workstation and watch NBA games (Houston Rockets). Feel free to reach out on [X](https://x.com/shaivsaga) or [LinkedIn](https://www.linkedin.com/in/markus-pattung/) if you want to chat or poke holes in my code.
+KD, SGA, Ant-Man and Cooper Flagg fan.
+
+my favorite quote: "i have the answers to the test, but i gotta see the questions first." — Shai Gilgeous-Alexander
+
+if you're into tech or math, feel free to connect with me on [X](https://x.com/shaivsaga) or [LinkedIn](https://www.linkedin.com/in/markus-pattung/).
